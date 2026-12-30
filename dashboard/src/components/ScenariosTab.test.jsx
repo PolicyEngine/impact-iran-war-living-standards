@@ -137,3 +137,9 @@ describe("comparison and scenario wording (#61 fifth review A8-A10)", () => {
     expect(text).not.toContain("NIESR: +1pp to +3pp");
   });
 });
+
+it("applies the energy rise to model-year spending", () => {
+  const text = textOf(data);
+  expect(text).toContain("modelled 2027-28 gas and electricity spending");
+  expect(text).not.toContain("spending before the conflict");
+});

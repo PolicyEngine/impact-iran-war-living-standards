@@ -329,8 +329,8 @@ FIXED_TARIFF_ACCOUNT_SHARE = 0.40
 # Anchors:
 # - "low": the conflict's effect on prices as it stands, held for the year.
 #   NOT a de-escalation below current levels: the announced Oct-Dec 2026 cap
-#   of £1,723 is +17.6% on the pre-conflict £1,465, so +15% is slightly BELOW
-#   the level already announced. It is best read as "the Q4-2026 premium
+#   of £1,723 is +17.6% on the pre-conflict £1,465, so +15% is 2.6 percentage
+#   points below the observed rise. It is best read as "the Q4-2026 premium
 #   partially unwinds through 2027-28", not as prices falling back (#37).
 #   Brent settles
 #   near ~$85/bbl (4 Aug 2026 spot), pump prices ~161p petrol / ~182p diesel
@@ -414,12 +414,11 @@ COMMONS_UPRATING = "https://commonslibrary.parliament.uk/research-briefings/cbp-
 _PARAMETER_DEFINITIONS = {
     "cap_increase_pct": {
         "definition": (
-            "Percentage increase in household domestic gas and electricity "
-            "expenditure, measured from its April-June 2026 level - the "
-            "cap Ofgem announced on 25 February 2026, immediately before the "
-            "conflict began. The period itself is not pre-conflict; the "
-            "announcement is. The fuel channel uses a different baseline, "
-            "the Autumn "
+            "Percentage increase applied to each household's modelled 2027-28 "
+            "gas and electricity spending, calibrated to NEED 2023 and uprated "
+            "by CPI. The price reference is the April-June 2026 cap Ofgem "
+            "announced on 25 February 2026, before the conflict began. "
+            "The fuel channel uses a different baseline, the Autumn "
             "Budget 2025 pump prices; each parameter's reference_period "
             "states its own"
         ),
@@ -486,8 +485,10 @@ _SCENARIO_SOURCES = {
                 f"£{PRE_CONFLICT_CAP_NEW_BASIS:,} baseline this "
                 f"sits below the announced Oct-Dec 2026 cap of "
                 f"£{OCTOBER_2026_ENERGY_CAP:,} "
-                f"(+{announced_oct_2026_vs_pre_conflict_pct()}%), so it "
-                "represents the Q4-2026 premium partially "
+                f"(+{announced_oct_2026_vs_pre_conflict_pct()}%). The comparison "
+                "includes different electricity VAT rates (5% in April-June "
+                "and 0% in October). The scenario represents the Q4-2026 "
+                "premium partially "
                 "unwinding through 2027-28 rather than prices returning to "
                 "pre-conflict levels. Cornwall Insight's earlier "
                 f"~£{CORNWALL_Q4_FORECAST:,} Q4 "

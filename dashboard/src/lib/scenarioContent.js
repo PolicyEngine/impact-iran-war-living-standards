@@ -1,3 +1,6 @@
+export const CAP_VAT_NOTE =
+  "The caps reflect different electricity VAT rates (5% in April–June and 0% in October).";
+
 export const SCENARIO_CONTENT = {
   low_shock: {
     // Named by what each assumes, not by likelihood: "Central" read as the
@@ -20,7 +23,7 @@ export const SCENARIO_CONTENT = {
     shortLabel: "Sustained escalation",
     pathLabel: "sustained escalation",
     describe: (p, observed) =>
-      `Hormuz stays constrained. Gas stays at about twice its pre-conflict price as Qatari LNG is halted, lifting energy spending +${p.cap_increase_pct}%. Fuel +${p.fuel_pct}% follows Brent above $100/bbl (Goldman Sachs' extended-closure case). Food +${p.food_increase_pct}%. CPI +${p.cpi_increase_pp}pp, used only to size the benefit uprating gap, not a forecast. Held for 12 months.${observed ? ` Observed so far: energy +${observed.energy}% (July cap; +${observed.octoberEnergy}% for October), fuel +${observed.fuel}%. This is a stress test of prices rising well beyond that.` : ""}`,
+      `Hormuz stays constrained. Gas stays at about twice its pre-conflict price as Qatari LNG is halted, lifting energy spending +${p.cap_increase_pct}%. Fuel +${p.fuel_pct}% follows Brent above $100/bbl (Goldman Sachs' extended-closure case). Food +${p.food_increase_pct}%. CPI +${p.cpi_increase_pp}pp, used only to size the benefit uprating gap, not a forecast. Held for 12 months.${observed ? ` Observed so far: energy +${observed.energy}% (July cap; +${observed.octoberEnergy}% for October), fuel +${observed.fuel}%. ${CAP_VAT_NOTE} This is a stress test of prices rising well beyond that.` : ""}`,
   },
   severe_shock: {
     shortLabel: "Severe escalation",

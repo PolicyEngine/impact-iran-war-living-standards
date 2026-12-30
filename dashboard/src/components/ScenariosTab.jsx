@@ -664,8 +664,10 @@ export default function ScenariosTab({ data }) {
               Energy spending
             </dt>
             <dd>
-              each household&apos;s own modelled gas and electricity spending before the
-              conflict ({preConflict?.energy_cap_period}). Ofgem&apos;s cap then was{" "}
+              each household&apos;s modelled {data.year}-{String(data.year + 1).slice(-2)} gas
+              and electricity spending, calibrated to NEED 2023 and uprated by CPI.
+              The price reference is the cap for {preConflict?.energy_cap_period}.
+              Ofgem&apos;s cap was{" "}
               {`£${preConflict?.energy_price_cap_old_basis_gbp?.toLocaleString("en-GB")}`};
               the &pound;{preConflict?.energy_price_cap_new_basis_gbp?.toLocaleString("en-GB")}{" "}
               on its July basis is <em>inferred by this study</em>. No cap value enters the

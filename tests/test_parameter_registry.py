@@ -542,3 +542,19 @@ def test_the_reform_runs_at_every_residual_the_pipeline_evaluates():
         if residual > 0:
             assert residual in needed, key
     assert "esa_income_reported" in config.CPI_UPRATED_REPORTED_INPUTS
+
+
+def test_energy_reference_and_spending_basis():
+    for scenario in config.PARAMETER_REGISTRY.values():
+        definition = scenario["parameters"]["cap_increase_pct"]["definition"]
+        assert "April-June 2026 cap" in definition
+        assert "NEED 2023" in definition
+        assert "CPI" in definition
+        assert "2027-28" in definition
+
+
+def test_october_comparison_discloses_electricity_vat():
+    energy = config.PARAMETER_REGISTRY["low_shock"]["parameters"]["cap_increase_pct"]
+    assert "electricity VAT" in energy["derivation"]
+    assert "5% in April-June" in energy["derivation"]
+    assert "0% in October" in energy["derivation"]

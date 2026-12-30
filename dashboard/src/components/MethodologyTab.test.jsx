@@ -175,3 +175,18 @@ describe("uprating inputs (#61 review A4)", () => {
     }
   });
 });
+
+it("distinguishes the cap reference from modelled household spending", () => {
+  const text = renderTab();
+  expect(text).toContain("NEED 2023");
+  expect(text).toContain("uprated by CPI");
+  expect(text).toContain("2.6 percentage points below");
+});
+
+it("explains electricity VAT alongside both October comparisons", async () => {
+  const { getScenarioNarrative } = await import("../lib/scenarioContent");
+  const scenario = getScenarioNarrative("central_shock", data);
+  for (const text of [renderTab(), scenario.description]) {
+    expect(text).toMatch(/17\.6%.{0,120}electricity VAT.{0,30}5% in April–June.{0,15}0% in October/i);
+  }
+});

@@ -1562,9 +1562,11 @@ def run_full_pipeline(year=YEAR, scenario_keys="all"):
                 "low_scenario_note": (
                     "The summer-2026-prices scenario's "
                     f"+{SCENARIOS['low_shock']['cap_increase_pct']}% sits "
-                    "slightly below the announced October 2026 cap, which is "
+                    f"{announced_oct_2026_vs_pre_conflict_pct() - SCENARIOS['low_shock']['cap_increase_pct']:.1f} "
+                    "percentage points below the October 2026 rise of "
                     f"+{announced_oct_2026_vs_pre_conflict_pct()}% on this "
-                    "baseline. It "
+                    "baseline. Electricity VAT was 5% in April-June and 0% "
+                    "in October. The scenario "
                     "represents the Q4-2026 premium partially unwinding "
                     "through 2027-28, not prices falling back below current "
                     "levels"

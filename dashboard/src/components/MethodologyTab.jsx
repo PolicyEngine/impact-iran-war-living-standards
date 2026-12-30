@@ -2,6 +2,7 @@
 
 import { getUpratingInputs } from "../lib/dataHelpers";
 import {
+  CAP_VAT_NOTE,
   getScenarioNarrative,
   getScenarioOptions,
   getScenarioPathLabels,
@@ -158,15 +159,19 @@ export default function MethodologyTab({ data }) {
             never the household cost.
           </li>
           <li>
-            <strong>Energy baseline.</strong>{" "}April&ndash;June 2026, the cap Ofgem
+            <strong>Energy baseline.</strong> We apply the rise to each household&apos;s
+            modelled 2027-28 gas and electricity spending, calibrated to NEED 2023
+            and uprated by CPI. The price reference is the April&ndash;June 2026 cap Ofgem
             announced on 25 February 2026, before the conflict began:{" "}
             {`£${baseline.energy_price_cap_new_basis_gbp.toLocaleString("en-GB")}`} on
             the new basis ({`£${baseline.energy_price_cap_old_basis_gbp.toLocaleString("en-GB")}`}{" "}
             on the old). The October cap of{" "}
             {`£${baseline.announced_oct_2026_cap_gbp.toLocaleString("en-GB")}`} is +
-            {baseline.announced_oct_2026_vs_pre_conflict_pct}% on it, so summer 2026
-            prices&apos; +{data.scenarios.low_shock.params.cap_increase_pct}% is that premium
-            partly unwinding.
+            {baseline.announced_oct_2026_vs_pre_conflict_pct}% on that basis. {CAP_VAT_NOTE}{" "}
+            The summer scenario assumes +{data.scenarios.low_shock.params.cap_increase_pct}%,
+            which is {(baseline.announced_oct_2026_vs_pre_conflict_pct -
+              data.scenarios.low_shock.params.cap_increase_pct).toFixed(1)} percentage points below
+            the observed rise.
           </li>
           <li>
             <strong>Fuel baseline.</strong> {baseline.pump_price_period}: about{" "}
