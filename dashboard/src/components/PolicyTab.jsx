@@ -25,6 +25,16 @@ const AXIS_STYLE = {
   fill: colors.gray[500],
 };
 
+// Their payment is a set amount per household (or per litre), so gross outlay
+// does not depend on the shock (#64). A test holds this list to the results.
+const FIXED_OUTLAY_POLICIES = new Set([
+  "flat_rebate",
+  "ct_rebate",
+  "uc_uplift",
+  "means_tested",
+  "fuel_duty_cut",
+]);
+
 const POLICY_DESCRIPTIONS = {
   epg: {
     mechanism: "Illustrative benchmark. Caps the domestic energy-bill increase at 10% of each household's pre-shock energy bill — a stylised version of the 2022 Energy Price Guarantee, which froze the unit-price level rather than the percentage increase. Modelled for comparison with the targeted options.",
@@ -250,6 +260,12 @@ export default function PolicyTab({ data }) {
               <div className="mt-2 text-sm leading-6 text-slate-500">
                 Modelled payment to households in 2027-28. <strong>Not an Exchequer costing</strong>: it leaves out tax and benefit interactions, take-up, behaviour, administration and financing.
               </div>
+              {FIXED_OUTLAY_POLICIES.has(selectedPolicy) ? (
+                <div className="mt-2 text-sm leading-6 text-slate-500">
+                  The same in every scenario, because the payment doesn&apos;t depend on
+                  the shock. Only household protection changes.
+                </div>
+              ) : null}
             </div>
             <div className="metric-card">
               <div className="text-xs font-medium uppercase tracking-[0.08em] text-slate-500">
